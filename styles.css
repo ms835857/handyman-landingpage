@@ -1006,7 +1006,11 @@ img {
 
 @media (max-width: 640px) {
   .header-inner { height: 62px; gap: 8px; }
-  .brand-name { font-size: 0.9rem; }
+  .brand { gap: 7px; }
+  .brand-logo-img { width: 34px; height: 26px; }
+  .brand-name { font-size: 0.82rem; }
+  .theme-switcher { gap: 4px; padding: 3px 6px; }
+  .swatch-btn { width: 18px; height: 18px; }
   .header-controls .btn-primary { display: none; }
   .hero { padding: 32px 0 28px; }
   .hero-fleet-inset { position: static; margin-top: 12px; }
