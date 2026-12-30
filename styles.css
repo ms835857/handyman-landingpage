@@ -170,11 +170,13 @@ img {
 }
 
 .brand-logo-img {
-  width: 44px;
-  height: 32px;
-  object-fit: cover;
-  border-radius: 7px;
-  border: 1px solid var(--border);
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+[data-mode="dark"] .brand-logo-img {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.55));
 }
 
 .brand-name {
@@ -587,16 +589,30 @@ img {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 24px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .service-card[hidden] { display: none; }
 .service-card-accent { border-color: var(--accent); }
-.service-card h3 { font-size: 1.06rem; }
-.service-card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 16px; }
+
+.service-card-photo img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.service-card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.service-card h3 { font-size: 1.04rem; margin-bottom: 4px; }
+.service-card p { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; flex-grow: 1; }
 
 .service-book-btn {
   background: none;
@@ -722,10 +738,20 @@ img {
 }
 
 .landmark-card figcaption {
-  padding: 10px 14px;
-  font-size: 0.84rem;
-  font-weight: 600;
+  padding: 12px 14px;
+}
+
+.landmark-card figcaption strong {
+  display: block;
+  font-size: 0.88rem;
   color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.landmark-card figcaption span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 /* Split Areas & FAQ */
@@ -1036,7 +1062,7 @@ img {
 @media (max-width: 640px) {
   .header-inner { height: 62px; gap: 8px; }
   .brand { gap: 7px; }
-  .brand-logo-img { width: 34px; height: 26px; }
+  .brand-logo-img { height: 42px; width: auto; }
   .brand-name { font-size: 0.82rem; }
   .theme-switcher { gap: 4px; padding: 3px 6px; }
   .swatch-btn { width: 18px; height: 18px; }
