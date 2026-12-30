@@ -24,14 +24,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const modeToggleBtn = document.getElementById('modeToggleBtn');
-  if (modeToggleBtn) {
-    modeToggleBtn.addEventListener('click', () => {
-      const nextMode = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-mode', nextMode);
-      localStorage.setItem('wow_mode', nextMode);
-    });
-  }
+  document.getElementById('modeToggleBtn')?.addEventListener('click', () => {
+    const nextMode = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-mode', nextMode);
+    localStorage.setItem('wow_mode', nextMode);
+  });
 
   // Mobile Menu
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
@@ -42,8 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
       mobileNav.toggleAttribute('hidden', !hidden);
       mobileMenuBtn.setAttribute('aria-expanded', String(hidden));
     });
-    mobileNav.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
+    mobileNav.querySelectorAll('a, button').forEach((el) => {
+      el.addEventListener('click', () => {
         mobileNav.setAttribute('hidden', '');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
       });
@@ -72,21 +69,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.service-book-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      if (serviceSelect) serviceSelect.value = btn.dataset.service;
       if (btn.dataset.service === 'Emergency') {
-        const emRadio = document.querySelector('input[name="urgency"][value="emergency"]');
-        if (emRadio) emRadio.checked = true;
+        openChatWithPrompt('24/7 Emergency');
+        return;
       }
+      if (serviceSelect) serviceSelect.value = btn.dataset.service;
       if (estimateSuccess && !estimateSuccess.hasAttribute('hidden')) {
         estimateSuccess.setAttribute('hidden', '');
         estimateForm?.removeAttribute('hidden');
       }
       estimateSection?.scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('postalInput')?.focus();
+      document.getElementById('areaInput')?.focus();
     });
   });
 
-  // Estimate Submission
+  // Estimate Form Submission
   const estimateSuccessMsg = document.getElementById('estimateSuccessMsg');
   const resetEstimateBtn = document.getElementById('resetEstimateBtn');
 
@@ -96,12 +93,13 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!estimateForm.reportValidity()) return;
       const name = document.getElementById('nameInput').value.trim();
       const service = serviceSelect.value;
+      const area = document.getElementById('areaInput').value.trim();
       const urgency = document.querySelector('input[name="urgency"]:checked')?.value;
 
       estimateSuccessMsg.textContent =
         urgency === 'emergency'
-          ? `Urgent dispatch logged for ${name} (${service}). Call (416) 520-1161 for immediate help.`
-          : `Thanks, ${name}! Our Toronto team will call you within 15 minutes about ${service}.`;
+          ? `Urgent request #WOJ-${Math.floor(1000 + Math.random() * 9000)} logged for ${name} in ${area}. Our dispatch team is reviewing it now.`
+          : `Thanks, ${name}! Your ${service} request for ${area} is confirmed. Expect an email reply shortly.`;
 
       estimateForm.setAttribute('hidden', '');
       estimateSuccess.removeAttribute('hidden');
@@ -131,5 +129,105 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('closeTermsBtn')?.addEventListener('click', () => termsModal?.setAttribute('hidden', ''));
   termsModal?.addEventListener('click', (e) => {
     if (e.target === termsModal) termsModal.setAttribute('hidden', '');
+  });
+
+  // ========================================================================
+  // Dummy Interactive Chatbot for Contact & Request Submission
+  // ========================================================================
+  const chatLauncher = document.getElementById('chatLauncher');
+  const chatWindow = document.getElementById('chatWindow');
+  const chatCloseBtn = document.getElementById('chatCloseBtn');
+  const chatMessages = document.getElementById('chatMessages');
+  const chatForm = document.getElementById('chatForm');
+  const chatInput = document.getElementById('chatInput');
+  const quickReplies = document.getElementById('chatQuickReplies');
+
+  let chatStep = 'idle'; // idle | ask_job | ask_area | ask_email | done
+  const leadDraft = { job: '', area: '', email: '' };
+
+  const appendMsg = (text, who) => {
+    const div = document.createElement('div');
+    div.className = `chat-msg ${who}`;
+    div.textContent = text;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  };
+
+  if (chatMessages) {
+    appendMsg('Hi! Welcome to WOW ODD JOBS Toronto. Tell me what you need fixed, or pick an option below to submit a request.', 'bot');
+  }
+
+  const toggleChat = (forceOpen) => {
+    if (!chatWindow || !chatLauncher) return;
+    const shouldOpen = forceOpen !== undefined ? forceOpen : chatWindow.hasAttribute('hidden');
+    chatWindow.toggleAttribute('hidden', !shouldOpen);
+    chatLauncher.setAttribute('aria-expanded', String(shouldOpen));
+    if (shouldOpen) chatInput?.focus();
+  };
+
+  const handleChatText = (rawText) => {
+    const text = rawText.trim();
+    if (!text) return;
+    appendMsg(text, 'user');
+
+    setTimeout(() => {
+      if (chatStep === 'ask_job') {
+        leadDraft.job = text;
+        chatStep = 'ask_area';
+        appendMsg('Got it. Which Toronto neighborhood are you in? (e.g. Parkdale, Downtown, North York)', 'bot');
+        return;
+      }
+      if (chatStep === 'ask_area') {
+        leadDraft.area = text;
+        chatStep = 'ask_email';
+        appendMsg('Thanks! What is the best email address to send your quote & arrival window?', 'bot');
+        return;
+      }
+      if (chatStep === 'ask_email') {
+        leadDraft.email = text;
+        chatStep = 'idle';
+        const ticket = `#WOJ-${Math.floor(1000 + Math.random() * 9000)}`;
+        appendMsg(`All set! Request ${ticket} for "${leadDraft.job}" in ${leadDraft.area} is logged. Our Toronto coordinator will email ${leadDraft.email} within 15 minutes.`, 'bot');
+        return;
+      }
+
+      const lower = text.toLowerCase();
+      if (lower.includes('price') || lower.includes('cost') || lower.includes('hour')) {
+        appendMsg('Standard handyman visits start at $125 for the first hour with zero hidden travel fees in Toronto. Want to submit a quick request?', 'bot');
+      } else if (lower.includes('emergency')) {
+        chatStep = 'ask_job';
+        appendMsg('We have 24/7 emergency dispatch across Toronto. Briefly describe the urgent issue (e.g. leak, broken lock):', 'bot');
+      } else if (lower.includes('book') || lower.includes('quote') || lower.includes('yes')) {
+        chatStep = 'ask_job';
+        appendMsg('Happy to help! What repair or project do you need done?', 'bot');
+      } else {
+        leadDraft.job = text;
+        chatStep = 'ask_area';
+        appendMsg('We can definitely help with that. Which Toronto neighborhood are you located in?', 'bot');
+      }
+    }, 320);
+  };
+
+  function openChatWithPrompt(promptText) {
+    toggleChat(true);
+    handleChatText(promptText);
+  }
+
+  chatLauncher?.addEventListener('click', () => toggleChat());
+  chatCloseBtn?.addEventListener('click', () => toggleChat(false));
+
+  document.querySelectorAll('.open-chat-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => toggleChat(true));
+  });
+
+  quickReplies?.querySelectorAll('.quick-chip').forEach((chip) => {
+    chip.addEventListener('click', () => handleChatText(chip.dataset.reply));
+  });
+
+  chatForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = chatInput.value;
+    chatInput.value = '';
+    handleChatText(val);
   });
 });
