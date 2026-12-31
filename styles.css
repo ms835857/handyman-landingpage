@@ -878,20 +878,19 @@ img {
 .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
 .modal-close { background: none; border: none; font-size: 1.5rem; color: var(--muted); cursor: pointer; }
 
-/* Card Hover Effects & Scroll-Linked Float */
+/* Card Hover Effects */
 .service-card,
 .project-card,
 .landmark-card,
 .review-card {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
-  transform: translateY(var(--float-y, 0px));
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .service-card:hover,
 .project-card:hover,
 .landmark-card:hover,
 .review-card:hover {
-  transform: translateY(calc(var(--float-y, 0px) - 6px));
+  transform: translateY(-6px);
   box-shadow: var(--shadow);
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
 }
@@ -899,7 +898,7 @@ img {
 .service-card-photo img,
 .project-img-wrap img,
 .landmark-card img {
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .service-card:hover .service-card-photo img,
@@ -909,146 +908,69 @@ img {
   transform: scale(1.045);
 }
 
-/* Sticky Stacking Cards (Option 2) */
-.stack-layout {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 40px;
-  align-items: start;
-}
-
-.stack-intro {
-  position: sticky;
-  top: 100px;
-}
-
-.stack-cards {
-  display: grid;
-  gap: 20px;
-}
-
-.stack-card {
-  position: sticky;
-  top: calc(92px + var(--stack-index, 0) * 18px);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 26px 28px;
-  box-shadow: var(--shadow);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.stack-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--accent);
-}
-
-.stack-num {
-  display: inline-block;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
-  font-size: 1.35rem;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-
-.stack-card h3 {
-  font-size: 1.12rem;
-  margin-bottom: 6px;
-}
-
-.stack-card p {
-  font-size: 0.92rem;
-  color: var(--muted);
-  margin: 0;
-}
-
-/* Scroll-Triggered Floating Quote & Trust Card (Options 1 & 3) */
-.floating-card {
-  position: fixed;
-  bottom: 22px;
-  left: 22px;
-  z-index: 85;
-  width: 292px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px 18px;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
-  animation: floatSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.floating-card[hidden] { display: none; }
-
-@keyframes floatSlideUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.floating-close {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  background: none;
-  border: none;
-  font-size: 1.25rem;
-  line-height: 1;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.floating-trust {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  padding-right: 18px;
-  margin-bottom: 4px;
-}
-
-.floating-stars {
-  color: var(--accent);
-  flex-shrink: 0;
-}
-
-.floating-sub {
-  font-size: 0.78rem;
-  color: var(--muted);
-  margin: 0 0 12px;
-}
-
-.floating-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.floating-actions .btn {
-  flex: 1;
-}
-
-/* Dummy Chatbot Widget */
+/* Unified Bottom-Right Floating Dock */
 .chatbot-root {
   position: fixed;
   bottom: 22px;
   right: 22px;
   z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.floating-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 6px;
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.dock-quote-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+  animation: dockPopIn 0.22s ease;
+}
+
+.dock-quote-btn:hover {
+  opacity: 0.9;
+}
+
+.dock-quote-btn[hidden] {
+  display: none;
+}
+
+@keyframes dockPopIn {
+  from { opacity: 0; transform: translateX(10px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 .chat-launcher {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   background: var(--accent);
   color: var(--accent-ink);
   border: none;
   border-radius: 999px;
-  padding: 13px 20px;
+  padding: 10px 18px;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
 }
 
 .chat-launcher:hover { background: var(--accent-hover); }
@@ -1202,8 +1124,7 @@ img {
 @media (max-width: 960px) {
   .main-nav, .header-chat-btn { display: none; }
   .mobile-menu-btn { display: flex; }
-  .hero-grid, .split-info, .fleet-strip, .stack-layout { grid-template-columns: 1fr; }
-  .stack-intro { position: static; }
+  .hero-grid, .split-info, .fleet-strip { grid-template-columns: 1fr; }
   .estimate-inline-form { grid-template-columns: 1fr 1fr; }
   .form-field-submit { grid-column: 1 / -1; }
   .services-grid, .projects-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1222,19 +1143,11 @@ img {
   .section { padding: 48px 0; }
   .estimate-inline-form, .services-grid, .projects-grid, .reviews-grid, .landmarks-strip { grid-template-columns: 1fr; }
   .chatbot-root { bottom: 14px; right: 14px; }
-  .floating-card {
-    bottom: 14px;
-    left: 14px;
-    width: auto;
-    padding: 10px 12px;
-  }
-  .floating-sub, .floating-actions .open-chat-trigger, .floating-trust { display: none; }
-  .floating-close { top: 2px; right: 4px; font-size: 1rem; }
-  .floating-actions { padding-right: 14px; }
+  .dock-quote-btn, .chat-launcher { padding: 9px 14px; font-size: 0.82rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .service-card, .project-card, .landmark-card, .review-card, .stack-card, .floating-card {
+  .service-card, .project-card, .landmark-card, .review-card, .dock-quote-btn {
     transition: none;
     animation: none;
     transform: none !important;
