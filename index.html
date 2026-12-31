@@ -287,6 +287,34 @@
       </div>
     </section>
 
+    <!-- Sticky Stacking Guarantee Cards (Option 2) -->
+    <section class="section section-tinted" id="process">
+      <div class="container stack-layout">
+        <div class="stack-intro">
+          <h2>How We Work</h2>
+          <p class="section-sub">Three simple steps from your first message to a finished job.</p>
+        </div>
+
+        <div class="stack-cards">
+          <article class="stack-card" style="--stack-index: 0;">
+            <span class="stack-num">01</span>
+            <h3>Send Your List</h3>
+            <p>Submit the quick form or message our 24/7 chat assistant with what needs fixing.</p>
+          </article>
+          <article class="stack-card" style="--stack-index: 1;">
+            <span class="stack-num">02</span>
+            <h3>Upfront GTA Quote</h3>
+            <p>Approve clear flat-rate or hourly pricing before any work begins—zero hidden fees.</p>
+          </article>
+          <article class="stack-card" style="--stack-index: 2;">
+            <span class="stack-num">03</span>
+            <h3>Done &amp; Guaranteed</h3>
+            <p>Uniformed technicians finish cleanly and back every repair with a 1-year warranty.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Concise Client Reviews -->
     <section class="section" id="reviews">
       <div class="container">
@@ -425,6 +453,20 @@
       </div>
     </div>
   </div>
+
+  <!-- Scroll-Triggered Floating Quote & Trust Card (Options 1 & 3) -->
+  <aside class="floating-card" id="floatingCard" hidden aria-label="Quick quote and GTA trust">
+    <button type="button" class="floating-close" id="floatingCloseBtn" aria-label="Dismiss floating card">&times;</button>
+    <div class="floating-trust">
+      <span class="floating-stars" aria-hidden="true">★ 4.9</span>
+      <span id="floatingStatus">GTA Service &bull; 24 Hours Support</span>
+    </div>
+    <p class="floating-sub">WSIB &amp; $2M Insured &bull; Upfront quotes</p>
+    <div class="floating-actions">
+      <a href="#estimate" class="btn btn-primary btn-sm">Free Quote</a>
+      <button type="button" class="btn btn-outline btn-sm open-chat-trigger">Live Chat</button>
+    </div>
+  </aside>
 
   <!-- Integrated Dummy Chatbot Widget -->
   <div class="chatbot-root" id="chatbotRoot">

@@ -230,4 +230,74 @@ document.addEventListener('DOMContentLoaded', () => {
     chatInput.value = '';
     handleChatText(val);
   });
+
+  // ========================================================================
+  // Floating Quote & Trust Card (Options 1 & 3) + Scroll Parallax (Option 4)
+  // ========================================================================
+  const floatingCard = document.getElementById('floatingCard');
+  const floatingCloseBtn = document.getElementById('floatingCloseBtn');
+  const floatingStatus = document.getElementById('floatingStatus');
+  const estimateEl = document.getElementById('estimate');
+  let floatingDismissed = false;
+
+  if (floatingCard && estimateEl && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (floatingDismissed) return;
+        const heroVisible = entries[0].isIntersecting || entries[0].boundingClientRect.top > 0;
+        floatingCard.toggleAttribute('hidden', heroVisible);
+      },
+      { threshold: 0.1 }
+    );
+    observer.observe(estimateEl);
+  }
+
+  floatingCloseBtn?.addEventListener('click', () => {
+    floatingDismissed = true;
+    floatingCard?.setAttribute('hidden', '');
+  });
+
+  const statusMessages = [
+    'GTA Service • 24 Hours Support',
+    'Crew active near Queen West',
+    'Same-day quotes • 1-Year Warranty',
+    'Serving Downtown, High Park & GTA'
+  ];
+  let statusIdx = 0;
+  if (floatingStatus) {
+    setInterval(() => {
+      statusIdx = (statusIdx + 1) % statusMessages.length;
+      floatingStatus.textContent = statusMessages[statusIdx];
+    }, 4500);
+  }
+
+  // Subtle Scroll-Linked Parallax Float on Cards (Option 4)
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const floatTargets = document.querySelectorAll('.service-card, .project-card, .landmark-card, .review-card');
+
+  if (!reducedMotion && floatTargets.length) {
+    let ticking = false;
+    const updateParallax = () => {
+      const vh = window.innerHeight || 900;
+      floatTargets.forEach((card, i) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > vh) return;
+        const progress = (rect.top + rect.height / 2 - vh / 2) / vh; // -0.5 to +0.5
+        const dir = i % 2 === 0 ? 1 : -1;
+        card.style.setProperty('--float-y', `${(progress * 8 * dir).toFixed(2)}px`);
+      });
+      ticking = false;
+    };
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          requestAnimationFrame(updateParallax);
+          ticking = true;
+        }
+      },
+      { passive: true }
+    );
+  }
 });
